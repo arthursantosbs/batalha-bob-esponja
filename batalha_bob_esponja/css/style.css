@@ -1,0 +1,214 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #051e35;
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 22px;
+  color: #FFE44D;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+/* Monstros*/
+#monsters-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.monster-card {
+  background: #0d3a5e;
+  border: 1.5px solid #1a5a8a;
+  border-radius: 14px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 0.3s;
+}
+
+.monster-card.dead {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.monster-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-align: center;
+}
+
+.monster-img {
+  font-size: 52px;
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+}
+
+.monster-img.shake { animation: shake 0.3s; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-7px); }
+  75%      { transform: translateX(7px); }
+}
+
+.monster-img.suffering {
+  animation: msuffer 0.4s;
+  filter: brightness(0.5) sepia(1) hue-rotate(-30deg);
+}
+@keyframes msuffer {
+  0%   { transform: scale(1) rotate(0); }
+  30%  { transform: scale(1.2) rotate(-10deg); }
+  70%  { transform: scale(0.85) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.monster-stats {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Barra de vida */
+.bar-wrap {
+  width: 100%;
+  height: 9px;
+  background: #1e3a5f;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.35s;
+}
+.bar-green  { background: #22c55e; }
+.bar-yellow { background: #f59e0b; }
+.bar-red    { background: #ef4444; }
+
+.hp-label {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Botões */
+.btn-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+button {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.1s;
+}
+button:active { transform: scale(0.93); }
+
+.btn-attack       { background: #dc2626; color: #fff; }
+.btn-attack:hover { filter: brightness(1.15); }
+
+.btn-receive       { background: #2563eb; color: #fff; }
+.btn-receive:hover { filter: brightness(1.15); }
+
+/* Jogador */
+#player-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #0d3a5e;
+  border: 1.5px solid #1a5a8a;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+#player-img {
+  font-size: 62px;
+  line-height: 1;
+  user-select: none;
+  transition: filter 0.15s;
+}
+#player-img.hurt { animation: hurt 0.45s; filter: brightness(0.5) sepia(1) hue-rotate(-30deg); }
+#player-img.jump { animation: jump 0.3s; }
+
+@keyframes hurt {
+  0%   { transform: rotate(0) scale(1); }
+  20%  { transform: rotate(-14deg) scale(1.15); }
+  50%  { transform: rotate(12deg) scale(0.9); }
+  80%  { transform: rotate(-8deg) scale(1.05); }
+  100% { transform: rotate(0) scale(1); }
+}
+@keyframes jump {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-12px); }
+}
+
+#player-info    { flex: 1; }
+#player-name    { font-size: 16px; font-weight: 700; color: #FFE44D; margin-bottom: 6px; }
+#player-hp-text { font-size: 13px; color: #94a3b8; margin-bottom: 5px; }
+
+#player-bar-wrap {
+  width: 220px;
+  max-width: 100%;
+  height: 10px;
+  background: #1e3a5f;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#player-bar {
+  height: 100%;
+  border-radius: 5px;
+  background: #22c55e;
+  transition: width 0.35s;
+}
+
+/* Log */
+#log {
+  background: #061929;
+  border: 1px solid #1a3a5a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 50px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+#log p      { font-size: 12px; margin: 3px 0; line-height: 1.5; }
+.log-ok     { color: #4ade80; }
+.log-warn   { color: #fbbf24; }
+.log-danger { color: #f87171; }
+.log-info   { color: #93c5fd; }
+
+/*Tela final*/
+#overlay        { display: none; text-align: center; padding: 50px 20px; }
+#overlay.show   { display: block; }
+#overlay .big-icon { font-size: 72px; margin-bottom: 12px; }
+#overlay h2     { font-size: 24px; color: #FFE44D; margin-bottom: 8px; }
+#overlay p      { font-size: 14px; color: #94a3b8; margin-bottom: 22px; }
+
+#restart-btn {
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 32px;
+  font-size: 15px;
+  cursor: pointer;
+}
+#restart-btn:hover { filter: brightness(1.15); }

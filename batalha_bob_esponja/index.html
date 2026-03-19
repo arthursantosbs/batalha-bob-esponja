@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha no Fundo do Mar</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="main">
+  <h1>⚔️ Batalha no Fundo do Mar ⚔️</h1>
+
+  <div id="monsters-row"></div>
+
+  <div id="player-area">
+    <div id="player-img">🧽</div>
+    <div id="player-info">
+      <div id="player-name">Bob Esponja</div>
+      <div id="player-hp-text">Vida: 100 / 100</div>
+      <div id="player-bar-wrap">
+        <div id="player-bar" style="width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="log">
+    <p class="log-info">Bem-vindo! Bob Esponja enfrenta os vilões do fundo do mar!</p>
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="big-icon" id="overlay-icon">🏆</div>
+  <h2 id="overlay-title">Vitória!</h2>
+  <p id="overlay-msg">Mensagem aqui.</p>
+  <button id="restart-btn" onclick="restart()">Jogar novamente</button>
+</div>
+
+<!-- A ordem importa: classes antes da lógica -->
+<script src="js/Player.js"></script>
+<script src="js/Monster.js"></script>
+<script src="js/Sound.js"></script>
+<script src="js/Game.js"></script>
+
+</body>
+</html>
